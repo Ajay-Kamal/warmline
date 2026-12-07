@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Warmline: cold emails that feel warm</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="paper-lines" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#" id="homeLink"><span class="stamp">💌</span> Warmline</a>
+    <nav class="tabs hidden" id="appTabs">
+      <button data-view="profile">🪪 Passport</button>
+      <button data-view="people">👥 People</button>
+      <button data-view="emails">✉️ Emails <span class="count" id="selCount">0</span></button>
+      <button data-view="tracker">📌 Tracker</button>
+    </nav>
+    <div class="mode" id="modeBanner"></div>
+  </header>
+
+  <!-- ============ LANDING: an envelope you drop your CV into ============ -->
+  <section id="v-landing" class="view landing">
+    <div class="land-grid">
+      <div class="land-copy">
+        <p class="kicker">✉️ Warmline Post · Indian startups edition</p>
+        <h1>Write to people<br/>who'd <span class="ink-under">write back</span>.</h1>
+        <p class="lede">Drop in your CV. We find founders and hiring teams at Indian startups you share something with, then help you write a short letter that only says true things.</p>
+        <ol class="route">
+          <li><span class="stamp-num">1</span><div><b>Post your CV</b><small>We read your schools, jobs and skills. You check every fact.</small></div></li>
+          <li><span class="stamp-num">2</span><div><b>Meet your people</b><small>Ranked by what you have in common, with the reason for every point.</small></div></li>
+          <li><span class="stamp-num">3</span><div><b>Send a true letter</b><small>Built from shared facts, checked line by line before it goes.</small></div></li>
+        </ol>
+        <p class="counter" id="heroStats"></p>
+      </div>
+
+      <div class="envelope-wrap">
+        <div class="envelope">
+          <div class="postmark" aria-hidden="true"><span>WARMLINE</span><span>INDIA · 2026</span></div>
+          <div class="stamp-tile st-a" aria-hidden="true">🎓<small>same college</small></div>
+          <div class="stamp-tile st-b" aria-hidden="true">🔥<small>hiring now</small></div>
+          <div class="letter">
+            <p class="letter-hello">Dear future team,</p>
+            <label class="drop" id="drop">
+              <input type="file" id="cvFile" accept="application/pdf" hidden />
+              <span class="drop-ico">📄</span>
+              <span id="dropText"><b>Drop your CV here</b><small>PDF · read only on this server</small></span>
+            </label>
+            <div class="letter-actions">
+              <button class="btn link" id="pasteToggle">paste text instead</button>
+              <span class="dot">·</span>
+              <button class="btn link" id="demoBtn">use a sample CV</button>
+            </div>
+            <div id="pasteBox" class="hidden">
+              <textarea id="cvText" rows="5" placeholder="Paste your CV text here"></textarea>
+              <button class="btn primary small" id="pasteRead">Read this text</button>
+            </div>
+            <p class="letter-sign">Yours, <i>you</i></p>
+          </div>
+        </div>
+        <p class="safe">🔒 Nothing is sent to anyone without your click. Test mode is on by default.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE: passport of facts + one-sentence search ============ -->
+  <section id="v-profile" class="view app hidden">
+    <div class="head"><div><h2>Your passport</h2><p class="sub">Emails only use what is stamped here. Fix anything wrong, then tell us what you're after in one sentence.</p></div></div>
+    <div class="profile-grid">
+      <div class="passport" id="facts"></div>
+      <div class="tune">
+        <p class="mini">Tell us in one sentence</p>
+        <p class="sentence">
+          I'm <select id="tLevel">
+            <option value="student">still studying</option><option value="early">0–2 years in</option>
+            <option value="mid">3–6 years in</option><option value="senior">7+ years in</option></select>,
+          looking for <select id="tRole">
+            <option value="software">engineering</option><option value="design">design</option><option value="product">product</option>
+            <option value="data">data &amp; AI</option><option value="growth">marketing</option><option value="other">any kind of</option></select>
+          work in
+          <span class="inline-chips" id="tCities"></span>
+          at startups building
+          <span class="inline-chips" id="tInterests"></span>.
+        </p>
+        <div class="pickers">
+          <p class="mini">Places</p><div class="pick" data-pick="cities"></div>
+          <p class="mini">Spaces</p><div class="pick" data-pick="interests"></div>
+        </div>
+        <button class="btn primary big wide" id="findBtn">Find my people →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PEOPLE ============ -->
+  <section id="v-people" class="view app hidden">
+    <div class="head">
+      <div><h2>People worth writing to</h2><p class="sub" id="peopleMeta"></p></div>
+      <input id="search" class="search" placeholder="🔎 Search name, company, sector" />
+    </div>
+    <div class="seg" id="kindSeg">
+      <button data-k="all" class="on">✨ Best matches</button>
+      <button data-k="founder">🚀 Founders</button>
+      <button data-k="talent">🔥 Hiring teams</button>
+    </div>
+    <div id="people" class="people"></div>
+    <div class="dock hidden" id="dock"><span id="dockText"></span><button class="btn primary" id="toEmailsBtn">Write emails →</button></div>
+  </section>
+
+  <!-- ============ EMAILS ============ -->
+  <section id="v-emails" class="view app hidden">
+    <div class="head"><div><h2>Write and send</h2><p class="sub">Each email is built from facts you share. The Email Coach checks it as you edit.</p></div></div>
+    <div id="drafts"></div>
+  </section>
+
+  <!-- ============ TRACKER ============ -->
+  <section id="v-tracker" class="view app hidden">
+    <div class="head"><div><h2>Your outreach</h2><p class="sub">Drag a card to move it. Follow-ups are due 5 days after you send.</p></div></div>
+    <div id="stats" class="stat-row"></div>
+    <div id="board" class="board"></div>
+  </section>
+
+  <aside id="drawer" class="drawer hidden" aria-hidden="true">
+    <button class="close" id="closeDrawer" aria-label="Close">×</button>
+    <div id="drawerBody"></div>
+  </aside>
+  <div id="scrim" class="scrim hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
